@@ -1,0 +1,375 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+		"name": "Taller de Motos - API",
+		"description": "Colección para probar la API REST del Taller de Motos",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000/api",
+			"type": "string"
+		},
+		{
+			"key": "clientId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "bikeId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "workOrderId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "itemId",
+			"value": "1",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": [""]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Clientes",
+			"item": [
+				{
+					"name": "Crear Cliente",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Juan Pérez\",\n  \"phone\": \"3001234567\",\n  \"email\": \"juan@example.com\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/clients",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["api", "clients"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Clientes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/clients",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["api", "clients"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar Clientes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/clients?search=Juan",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["api", "clients"],
+							"query": [
+								{
+									"key": "search",
+									"value": "Juan"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Cliente por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/clients/{{clientId}}",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["api", "clients", "{{clientId}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Motos",
+			"item": [
+				{
+					"name": "Crear Moto",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"plate\": \"ABC123\",\n  \"brand\": \"Yamaha\",\n  \"model\": \"YZF-R1\",\n  \"cylinder\": 1000,\n  \"clientId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/bikes",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["api", "bikes"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Motos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/bikes",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["api", "bikes"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar Motos por Placa",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/bikes?plate=ABC",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["api", "bikes"],
+							"query": [
+								{
+									"key": "plate",
+									"value": "ABC"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Moto por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/bikes/{{bikeId}}",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["api", "bikes", "{{bikeId}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Órdenes de Trabajo",
+			"item": [
+				{
+					"name": "Crear Orden",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"motoId\": 1,\n  \"entryDate\": \"2026-02-19\",\n  \"faultDescription\": \"Problema con el motor - no enciende\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/work-orders",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["api", "work-orders"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Órdenes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/work-orders",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["api", "work-orders"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Órdenes (con filtros)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/work-orders?status=RECIBIDA&plate=ABC&page=1&pageSize=10",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["api", "work-orders"],
+							"query": [
+								{
+									"key": "status",
+									"value": "RECIBIDA"
+								},
+								{
+									"key": "plate",
+									"value": "ABC"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Orden por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/work-orders/{{workOrderId}}",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["api", "work-orders", "{{workOrderId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar Estado de Orden",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"DIAGNOSTICO\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/work-orders/{{workOrderId}}/status",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["api", "work-orders", "{{workOrderId}}", "status"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Agregar Ítem a Orden",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"type\": \"MANO_OBRA\",\n  \"description\": \"Reparación de motor\",\n  \"count\": 2,\n  \"unitValue\": 50000\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/work-orders/{{workOrderId}}/items",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["api", "work-orders", "{{workOrderId}}", "items"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Agregar Repuesto",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"type\": \"REPUESTO\",\n  \"description\": \"Filtro de aceite\",\n  \"count\": 1,\n  \"unitValue\": 25000\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/work-orders/{{workOrderId}}/items",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["api", "work-orders", "{{workOrderId}}", "items"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar Ítem de Orden",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/work-orders/items/{{itemId}}",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["api", "work-orders", "items", "{{itemId}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
